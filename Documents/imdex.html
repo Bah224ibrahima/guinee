@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Guinée Web</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-logo"></div>
+
+<!-- AUTH -->
+<div class="container" id="auth">
+  <div class="left">
+    <h1>🇬🇳 Guinée Web</h1>
+    <p>Le réseau social moderne de la Guinée</p>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <h2>Connexion</h2>
+      <input id="loginUser" placeholder="Nom utilisateur">
+      <input id="loginPass" type="password" placeholder="Mot de passe">
+      <button onclick="login()">Se connecter</button>
+    </div>
+
+    <div class="card">
+      <h2>Créer un compte</h2>
+      <input id="regUser" placeholder="Nom utilisateur">
+      <input id="regPass" type="password" placeholder="Mot de passe">
+      <button onclick="register()">Créer compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <header>
+    <h2>Guinée Web</h2>
+    <button onclick="logout()">Déconnexion</button>
+  </header>
+
+  <div class="post-box">
+    <textarea id="postText" placeholder="Exprime-toi..."></textarea>
+    <button onclick="addPost()">Publier</button>
+  </div>
+
+  <div id="feed"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
