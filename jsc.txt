@@ -1,0 +1,79 @@
+let users = JSON.parse(localStorage.getItem("users")) || {};
+let currentUser = localStorage.getItem("currentUser");
+
+// Auto login
+if(currentUser){
+  showApp();
+}
+
+// INSCRIPTION
+function register(){
+  const u = document.getElementById("regUser").value;
+  const p = document.getElementById("regPass").value;
+
+  if(!u || !p) return alert("Remplis tous les champs");
+
+  if(users[u]) return alert("Utilisateur existe déjà");
+
+  users[u] = { password: p, posts: [] };
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Compte créé !");
+}
+
+// CONNEXION
+function login(){
+  const u = document.getElementById("loginUser").value;
+  const p = document.getElementById("loginPass").value;
+
+  if(users[u] && users[u].password === p){
+    currentUser = u;
+    localStorage.setItem("currentUser", u);
+    showApp();
+  }else{
+    alert("Identifiants incorrects");
+  }
+}
+
+// AFFICHER APP
+function showApp(){
+  document.getElementById("auth").style.display = "none";
+  document.getElementById("app").classList.remove("hidden");
+  loadFeed();
+}
+
+// POST
+function addPost(){
+  const text = document.getElementById("postText").value;
+  if(!text) return;
+
+  users[currentUser].posts.unshift({
+    text,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+  document.getElementById("postText").value = "";
+  loadFeed();
+}
+
+// FEED
+function loadFeed(){
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  users[currentUser].posts.forEach(p=>{
+    feed.innerHTML += `
+      <div class="post">
+        <b>${currentUser}</b>
+        <p>${p.text}</p>
+        <small>${p.date}</small>
+      </div>
+    `;
+  });
+}
+
+// LOGOUT
+function logout(){
+  localStorage.removeItem("currentUser");
+  location.reload();
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Guinée Web</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-logo"></div>
+
+<!-- AUTH -->
+<div class="container" id="auth">
+  <div class="left">
+    <h1>🇬🇳 Guinée Web</h1>
+    <p>Le réseau social moderne de la Guinée</p>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <h2>Connexion</h2>
+      <input id="loginUser" placeholder="Nom utilisateur">
+      <input id="loginPass" type="password" placeholder="Mot de passe">
+      <button onclick="login()">Se connecter</button>
+    </div>
+
+    <div class="card">
+      <h2>Créer un compte</h2>
+      <input id="regUser" placeholder="Nom utilisateur">
+      <input id="regPass" type="password" placeholder="Mot de passe">
+      <button onclick="register()">Créer compte</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #009e49, #ce1126);
+  min-height:100vh;
+}
+
+/* Logo arrière-plan */
+.bg-logo{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url("logo.png") center/400px no-repeat;
+  opacity:0.08;
+  filter:blur(2px);
+}
+
+/* Layout auth */
+.container{
+  display:flex;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  gap:60px;
+}
+
+.left{
+  color:white;
+  max-width:400px;
+}
+
+.left h1{
+  font-size:48px;
+}
+
+.right{
+  display:flex;
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  width:260px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:#009e49;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#007a38;
+}
+
+/* APP */
+#app{
+  padding:20px;
+  background:#f4f4f4;
+  min-height:100vh;
+}
+
+.hidden{
+  display:none;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.post-box{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-bottom:10px;
+}
+
+.post{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:10px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+  <header>
+    <h2>Guinée Web</h2>
+    <button onclick="logout()">Déconnexion</button>
+  </header>
+
+  <div class="post-box">
+    <textarea id="postText" placeholder="Exprime-toi..."></textarea>
+    <button onclick="addPost()">Publier</button>
+  </div>
+
+  <div id="feed"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
